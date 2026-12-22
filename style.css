@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* === Global Reset and Body === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0e0e0e;
+}
+
+/* === Main Container === */
+.login-box {
+  position: relative;
+  width: 380px;
+  padding: 2rem;
+  background: #1f1f1f;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 255, 100, 0.2);
+  z-index: 1;
+}
+
+/* === Animated Border - Top Left === */
+.border-anim::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid transparent;
+  border-top: 2px solid #ff00bb;
+  border-left: 2px solid #00eeff;
+  border-radius: 10px;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  animation: borderGlow 4s linear infinite;
+}
+
+/* === Animated Border - Bottom Right === */
+.border-anim::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid transparent;
+  border-bottom: 2px solid #00eeff;
+  border-right: 2px solid #ff00bb;
+  border-radius: 10px;
+  bottom: 0;
+  right: 0;
+  z-index: -1;
+  animation: borderGlow 4s linear infinite;
+  animation-delay: 2s;
+}
+
+/* === Border Animation Keyframes === */
+@keyframes borderGlow {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* === Form === */
+form {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+/* === Heading === */
+h2 {
+  text-align: center;
+  color: #0ABAB5;
+  margin-bottom: 1rem;
+}
+
+/* === Input Groups === */
+.input-group {
+  position: relative;
+  margin-top: 1rem;
+}
+
+.input-group .icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: #888;
+  pointer-events: none;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 40px 10px 36px;
+  border: none;
+  border-radius: 5px;
+  background: #2d2d2d;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.input-group input:focus {
+  outline: 2px solid #0f0;
+}
+
+/* === Password Toggle Icon === */
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #888;
+}
+
+/* === Hint Below Password === */
+.hint {
+  font-size: 0.8rem;
+  color: #aaa;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* === Submit Button === */
+.submit-btn {
+  width: 60%;
+  padding: 10px;
+  margin: 1.5rem auto 0;
+  background-color: #0ABAB5;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+/* === Escape Animation for Weak Passwords === */
+.escape-right {
+  transform: translateX(120px);
+}
+
+.escape-left {
+  transform: translateX(-120px);
+}
